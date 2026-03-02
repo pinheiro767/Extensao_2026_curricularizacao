@@ -1,0 +1,1963 @@
+<!doctype html>
+<html lang="pt-BR" style="height: 100%;">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuroeducação e Envelhecimento Saudável — Curso de Extensão</title>
+  <meta name="description" content="Curso de curricularização: neuroeducação, envelhecimento saudável e integração ensino-comunidade. Crie jogos digitais (PWA) para pessoas idosas.">
+  <style>
+    :root{
+      --bg: #0a0e27;
+      --surface: #0f1a3d;
+      --card-m1: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      --card-m2: linear-gradient(135deg, #5b21b6 0%, #a855f7 100%);
+      --card-m3: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
+      --card-m4: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+      --card-m5: linear-gradient(135deg, #be185d 0%, #ec4899 100%);
+      --accent-m1: #3b82f6;
+      --accent-m2: #a855f7;
+      --accent-m3: #22c55e;
+      --accent-m4: #f59e0b;
+      --accent-m5: #ec4899;
+      --text: #eaf0ff;
+      --muted: #a9b3d1;
+      --line: rgba(255,255,255,.14);
+      --radius: 18px;
+    }
+    *{ box-sizing: border-box; }
+    html, body{
+      height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    body{
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(59,130,246,.08), transparent 50%),
+                  radial-gradient(1000px 700px at 85% 30%, rgba(168,85,247,.08), transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    
+    .wrap{ max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    /* ===== HEADER ===== */
+    header{
+      text-align: center;
+      padding: 50px 20px;
+      margin-bottom: 60px;
+      animation: fadeInDown 0.7s ease-out;
+    }
+    h1{
+      margin: 0;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #3b82f6, #a855f7, #22c55e, #f59e0b, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .subtitle{
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 800px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .course-meta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .badge{
+      display: inline-block;
+      padding: 10px 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--text);
+      animation: fadeIn 0.8s ease-out backwards;
+      backdrop-filter: blur(10px);
+    }
+    .badge:nth-child(1){ animation-delay: 0.1s; }
+    .badge:nth-child(2){ animation-delay: 0.15s; }
+    .badge:nth-child(3){ animation-delay: 0.2s; }
+    
+    /* ===== MODULES GRID ===== */
+    .modules-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-bottom: 60px;
+    }
+    
+    .module-card{
+      position: relative;
+      border-radius: var(--radius);
+      border: none;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: slideUp 0.6s ease-out backwards;
+      height: 100%;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .module-card:nth-child(1){ animation-delay: 0.1s; background: var(--card-m1); --accent: var(--accent-m1); }
+    .module-card:nth-child(2){ animation-delay: 0.15s; background: var(--card-m2); --accent: var(--accent-m2); }
+    .module-card:nth-child(3){ animation-delay: 0.2s; background: var(--card-m3); --accent: var(--accent-m3); }
+    .module-card:nth-child(4){ animation-delay: 0.25s; background: var(--card-m4); --accent: var(--accent-m4); }
+    .module-card:nth-child(5){ animation-delay: 0.3s; background: var(--card-m5); --accent: var(--accent-m5); }
+    
+    .module-card:hover{
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 40px 80px rgba(0,0,0,.5);
+    }
+    
+    .module-card::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255,255,255,.1), transparent),
+                  radial-gradient(circle at 80% 80%, rgba(255,255,255,.05), transparent);
+      pointer-events: none;
+    }
+    
+    .module-header{
+      padding: 32px 28px 20px;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .module-number{
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.8);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+    .module-title{
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: white;
+      line-height: 1.3;
+    }
+    .module-desc{
+      font-size: 0.95rem;
+      color: rgba(255,255,255,.85);
+      margin: 0;
+      line-height: 1.5;
+    }
+    
+    .module-footer{
+      padding: 20px 28px 28px;
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+    }
+    
+    .module-cta{
+      display: inline-block;
+      padding: 12px 24px;
+      background: rgba(255,255,255,.15);
+      color: white;
+      border: 2px solid rgba(255,255,255,.3);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+    }
+    .module-card:hover .module-cta{
+      background: rgba(255,255,255,.25);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    /* ===== MODAL / ORGANOGRAM ===== */
+    .modal{
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10,14,39,.85);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+      overflow-y: auto;
+    }
+    .modal.active{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-content{
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 900px;
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.1);
+      animation: slideUp 0.4s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(255,255,255,.1);
+    }
+    .modal-title{
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+    .modal-close{
+      background: rgba(255,255,255,.1);
+      border: none;
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 24px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover{
+      background: rgba(255,255,255,.2);
+    }
+    
+    /* ===== ORGANOGRAM STRUCTURE ===== */
+    .organogram{
+      display: grid;
+      gap: 32px;
+    }
+    .org-section{
+      padding: 24px;
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      border-left: 4px solid var(--accent);
+    }
+    .org-section h3{
+      margin: 0 0 20px 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .org-content{
+      display: grid;
+      gap: 16px;
+    }
+    .org-item{
+      padding: 16px;
+      background: rgba(255,255,255,.05);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      transition: all 0.2s ease;
+    }
+    .org-item:hover{
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.15);
+    }
+    .org-label{
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .org-text{
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .org-list{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .org-list li{
+      padding: 8px 0 8px 20px;
+      position: relative;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .org-list li::before{
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    
+    /* ===== PROMPTS SECTION ===== */
+    .prompts-section{
+      margin-top: 60px;
+      padding: 40px 0;
+      border-top: 2px solid rgba(255,255,255,.1);
+    }
+    .section-title{
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .section-desc{
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0 0 32px;
+      max-width: 600px;
+    }
+    .prompts-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 24px;
+    }
+    .prompt{
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 20px;
+      background: rgba(255,255,255,.02);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    .prompt:hover{
+      border-color: rgba(255,255,255,.25);
+      background: rgba(255,255,255,.04);
+    }
+    .prompt-header{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .prompt-title{
+      font-weight: 650;
+      font-size: 1rem;
+      color: var(--text);
+      margin: 0;
+    }
+    .prompt-tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag{
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    textarea{
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 12px;
+      background: rgba(15,23,42,.4);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: 'Courier New', monospace;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    textarea:focus{
+      border-color: rgba(255,255,255,.3);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+      background: rgba(15,23,42,.6);
+    }
+    .button-row{
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    button{
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      flex: 1;
+      min-width: 120px;
+    }
+    button:hover{
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.25);
+    }
+    button:active{
+      transform: scale(0.98);
+    }
+    
+    /* ===== FOOTER ===== */
+    footer{
+      margin-top: 60px;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    
+    /* ===== TOAST NOTIFICATION ===== */
+    .toast{
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(34,197,94,0.9);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      opacity: 0;
+      pointer-events: none;
+      animation: slideIn 0.3s ease forwards, slideOut 0.3s ease 2.7s forwards;
+      z-index: 1000;
+      box-shadow: 0 8px 24px rgba(34,197,94,0.3);
+    }
+    
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInDown{
+      from{ opacity: 0; transform: translateY(-20px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn{
+      from{ opacity: 0; }
+      to{ opacity: 1; }
+    }
+    @keyframes slideUp{
+      from{ opacity: 0; transform: translateY(30px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn{
+      from{ transform: translateX(400px); opacity: 0; }
+      to{ transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut{
+      from{ transform: translateX(0); opacity: 1; }
+      to{ transform: translateX(400px); opacity: 0; }
+    }
+    
+    /* ===== LESSON VIEW ===== */
+    .lesson-view{
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    .lesson-view.active{
+      display: block;
+    }
+    .lesson-header{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(255,255,255,.1);
+    }
+    .lesson-title{
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .lesson-close-btn{
+      background: rgba(255,255,255,.1);
+      border: none;
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 24px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lesson-close-btn:hover{
+      background: rgba(255,255,255,.2);
+    }
+    
+    .lesson-container{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    
+    /* LEFT: Content + Prompts */
+    .lesson-content{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .lesson-text{
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+      padding: 28px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    .lesson-text h3{
+      color: var(--text);
+      font-size: 1.3rem;
+      margin: 0 0 16px 0;
+    }
+    .lesson-text p{
+      margin: 0 0 12px 0;
+    }
+    .lesson-text ul{
+      margin: 0;
+      padding-left: 24px;
+    }
+    .lesson-text li{
+      margin-bottom: 8px;
+    }
+    
+    .prompts-box{
+      background: rgba(59,130,246,.1);
+      border: 1px solid rgba(59,130,246,.3);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .prompts-box h4{
+      color: var(--accent-m1);
+      font-size: 1.1rem;
+      margin: 0 0 16px 0;
+      font-weight: 700;
+    }
+    .prompt-item{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(59,130,246,.2);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .prompt-item:hover{
+      background: rgba(59,130,246,.15);
+      border-color: rgba(59,130,246,.4);
+    }
+    .prompt-text{
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+      margin-right: 12px;
+    }
+    .prompt-copy{
+      background: rgba(59,130,246,.3);
+      border: 1px solid rgba(59,130,246,.5);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .prompt-copy:hover{
+      background: rgba(59,130,246,.5);
+    }
+    
+    /* RIGHT: Timer + Checklist */
+    .lesson-sidebar{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .timer-box{
+      background: linear-gradient(135deg, rgba(59,130,246,.15) 0%, rgba(168,85,247,.1) 100%);
+      border: 2px solid rgba(59,130,246,.3);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .timer-box::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.05), transparent);
+      pointer-events: none;
+    }
+    .timer-label{
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .timer-display{
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--accent-m1);
+      font-family: 'Courier New', monospace;
+      margin: 12px 0;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 2px;
+    }
+    .timer-controls{
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .timer-btn{
+      flex: 1;
+      padding: 12px;
+      background: rgba(59,130,246,.3);
+      border: 1px solid rgba(59,130,246,.5);
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .timer-btn:hover{
+      background: rgba(59,130,246,.5);
+    }
+    .timer-btn.stop{
+      background: rgba(239,68,68,.3);
+      border-color: rgba(239,68,68,.5);
+    }
+    .timer-btn.stop:hover{
+      background: rgba(239,68,68,.5);
+    }
+    
+    .checklist-box{
+      background: rgba(34,197,94,.1);
+      border: 2px solid rgba(34,197,94,.3);
+      border-radius: 16px;
+      padding: 24px;
+      flex: 1;
+    }
+    .checklist-title{
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 20px 0;
+    }
+    .checklist-items{
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .checklist-item{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(34,197,94,.2);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .checklist-item:hover{
+      background: rgba(34,197,94,.15);
+      border-color: rgba(34,197,94,.4);
+    }
+    .checklist-item.checked{
+      background: rgba(34,197,94,.2);
+      border-color: rgba(34,197,94,.5);
+    }
+    .checklist-checkbox{
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(34,197,94,.5);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--accent-m3);
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .checklist-item.checked .checklist-checkbox{
+      background: var(--accent-m3);
+      border-color: var(--accent-m3);
+      color: white;
+    }
+    .checklist-text{
+      font-size: 0.95rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .checklist-item.checked .checklist-text{
+      color: rgba(34,197,94,.9);
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+    .checklist-progress{
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(34,197,94,.2);
+    }
+    .progress-bar{
+      width: 100%;
+      height: 8px;
+      background: rgba(34,197,94,.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-fill{
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-m3), #16a34a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .progress-text{
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px){
+      h1{ font-size: 2rem; }
+      .subtitle{ font-size: 1rem; }
+      .modules-grid{
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .module-card{
+        min-height: 280px;
+      }
+      .module-header{
+        padding: 24px 20px 16px;
+      }
+      .module-title{ font-size: 1.4rem; }
+      .module-footer{
+        padding: 16px 20px 20px;
+      }
+      .modal-content{
+        padding: 28px;
+      }
+      .modal-title{ font-size: 1.6rem; }
+      textarea{
+        min-height: 120px;
+        font-size: 14px;
+      }
+      button{
+        min-width: 100px;
+      }
+      .toast{
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+      }
+      .lesson-container{
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .timer-display{
+        font-size: 2.8rem;
+      }
+      .lesson-title{
+        font-size: 1.5rem;
+      }
+      .chatbot-container{
+        width: 90vw;
+        height: 60vh;
+      }
+    }
+    
+    @media (max-width: 480px){
+      .wrap{ padding: 16px; }
+      h1{ font-size: 1.5rem; }
+      .subtitle{ font-size: 0.95rem; }
+      .course-meta{
+        gap: 8px;
+      }
+      .badge{
+        font-size: 0.8rem;
+        padding: 6px 12px;
+      }
+      .module-header{
+        padding: 20px 16px 14px;
+      }
+      .module-title{ font-size: 1.2rem; }
+      .module-footer{
+        padding: 14px 16px 16px;
+      }
+      .modal-content{
+        padding: 20px;
+      }
+      .modal-title{ font-size: 1.4rem; }
+      .button-row{
+        flex-direction: column;
+      }
+      button{
+        min-width: auto;
+        width: 100%;
+      }
+      .chat-toggle{
+        display: inline-block;
+        margin-top: 12px;
+      }
+      .chatbot-container{
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+      }
+    }
+    
+    /* ===== CHATBOT FLOATING BUTTON (Desktop) ===== */
+    .chatbot-fab{
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(59,130,246,.4);
+      z-index: 1500;
+      transition: all 0.3s ease;
+    }
+    .chatbot-fab:hover{
+      transform: scale(1.1);
+      box-shadow: 0 12px 32px rgba(59,130,246,.6);
+    }
+    @media (max-width: 768px){
+      .chatbot-fab{
+        display: none;
+      }
+    }
+    
+    /* ===== CHATBOT STYLES ===== */
+    .chat-toggle{
+      display: none;
+      margin-top: 16px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,.15);
+      color: white;
+      border: 2px solid rgba(255,255,255,.3);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .chat-toggle:hover{
+      background: rgba(255,255,255,.25);
+      border-color: white;
+    }
+    @media (max-width: 768px){
+      .chat-toggle{
+        display: inline-block;
+      }
+    }
+    .chatbot-modal{
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10,14,39,.85);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      animation: fadeIn 0.3s ease;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .chatbot-modal.active{
+      display: flex;
+    }
+    .chatbot-container{
+      width: 500px;
+      height: 600px;
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+      animation: slideUp 0.4s ease;
+    }
+    .chatbot-header{
+      padding: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chatbot-header h3{
+      margin: 0;
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+    .chatbot-close{
+      background: rgba(255,255,255,.1);
+      border: none;
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .chatbot-close:hover{
+      background: rgba(255,255,255,.2);
+    }
+    .chatbot-messages{
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chatbot-msg{
+      padding: 12px 16px;
+      border-radius: 12px;
+      max-width: 90%;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .chatbot-msg.bot{
+      background: rgba(59,130,246,.15);
+      color: var(--text);
+      border: 1px solid rgba(59,130,246,.2);
+      align-self: flex-start;
+    }
+    .chatbot-msg.user{
+      background: rgba(34,197,94,.2);
+      color: var(--text);
+      align-self: flex-end;
+      border: 1px solid rgba(34,197,94,.3);
+    }
+    .chatbot-msg p{
+      margin: 0;
+    }
+    .chatbot-msg ul{
+      margin: 8px 0;
+    }
+    .chatbot-input{
+      padding: 12px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      gap: 8px;
+    }
+    .chatbot-input input{
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(15,23,42,.4);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .chatbot-input input:focus{
+      border-color: rgba(59,130,246,.5);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+    }
+    .chatbot-input button{
+      padding: 10px 14px;
+      background: rgba(59,130,246,.3);
+      border: 1px solid rgba(59,130,246,.5);
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      min-width: auto;
+    }
+    .chatbot-input button:hover{
+      background: rgba(59,130,246,.5);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="wrap">
+   <header>
+    <h1>Neuroeducação &amp; Envelhecimento Saudável</h1>
+    <p class="subtitle">Crie jogos educativos para pessoas idosas — 5 módulos, prompts IA prontos e integração com comunidade</p>
+    <div class="course-meta">
+     <span class="badge">🎓 Curricularização</span> <span class="badge">🧠 Sistema Nervoso</span> <span class="badge">👴 Foco UNATI</span> <span class="badge">💻 Web + PWA</span>
+    </div><button id="chatToggle" class="chat-toggle" onclick="toggleChatbot()" title="Abrir chatbot">💬 Chat</button>
+   </header><!-- MÓDULOS GRID -->
+   <div class="modules-grid" id="modulesGrid"></div><!-- MODAL ORGANOGRAM -->
+   <div class="modal" id="moduleModal">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Módulo 1</h2><button class="modal-close" onclick="closeModal()">✕</button>
+     </div><!-- Organogram View -->
+     <div id="organogramView" class="organogram"></div><!-- Lesson View -->
+     <div class="lesson-view" id="lessonView">
+      <div class="lesson-header">
+       <h2 class="lesson-title" id="lessonTitle">Aula: Planejamento do Jogo</h2><button class="lesson-close-btn" onclick="closeLessonView()">✕</button>
+      </div>
+      <div class="lesson-container"><!-- LEFT: Content + Prompts -->
+       <div class="lesson-content">
+        <div class="lesson-text" id="lessonContent"></div>
+        <div class="prompts-box">
+         <h4>💡 Prompts IA para esta etapa</h4>
+         <div id="lessonPrompts"></div>
+        </div>
+       </div><!-- RIGHT: Timer + Checklist -->
+       <div class="lesson-sidebar">
+        <div class="timer-box">
+         <div class="timer-label">
+          Tempo de estudo
+         </div>
+         <div class="timer-display" id="timerDisplay">
+          00:00
+         </div>
+         <div class="timer-controls"><button class="timer-btn" id="timerStartBtn" onclick="startTimer()">▶ Iniciar</button> <button class="timer-btn stop" id="timerStopBtn" onclick="stopTimer()" style="display:none;">⏹ Parar</button> <button class="timer-btn" onclick="resetTimer()">↻ Reset</button>
+         </div>
+        </div>
+        <div class="checklist-box">
+         <h3 class="checklist-title">✅ Tarefas da Aula</h3>
+         <div class="checklist-items" id="checklistItems"></div>
+         <div class="checklist-progress">
+          <div class="progress-bar">
+           <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+          <div class="progress-text" id="progressText">
+           0/5 concluídas
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <footer>
+   <div>
+    © <span id="y"></span> — Curso de extensão (UCE) • UEM • Neuroeducação
+   </div>
+  </footer><!-- CHATBOT FLOATING BUTTON (Desktop) --> <button class="chatbot-fab" onclick="toggleChatbot()" title="Abrir assistente do curso">💬</button><!-- CHATBOT MODAL -->
+  <div class="chatbot-modal" id="chatbotModal">
+   <div class="chatbot-container">
+    <div class="chatbot-header">
+     <h3>Assistente — Neuroeducação</h3><button class="chatbot-close" onclick="toggleChatbot()">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+     <div class="chatbot-msg bot">
+      <p>Olá! 👋 Eu sou o assistente do curso. Posso responder sobre:</p>
+      <ul style="margin: 8px 0; padding-left: 20px; font-size: 0.9rem;">
+       <li>Importância da curricularização</li>
+       <li>5 módulos do curso</li>
+       <li>Prompts por módulo</li>
+       <li>História dos jogos digitais</li>
+       <li>Como jogos ativam cérebro</li>
+       <li>Acessibilidade para idosos</li>
+       <li>PWA e GitHub Pages</li>
+      </ul>
+     </div>
+    </div>
+    <div class="chatbot-input">
+     <input id="chatInput" type="text" placeholder="Digite sua pergunta…" onkeydown="if(event.key==='Enter') sendChatMessage()"> <button onclick="sendChatMessage()">→</button>
+    </div>
+   </div>
+  </div>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Dados dos módulos com organogram detalhado
+    const modules = [
+      {
+        id: 1,
+        number: 'Módulo 1',
+        title: 'Planejamento do Jogo',
+        desc: 'Defina objetivo, tema, público e mecânica do jogo educativo',
+        isCourse: true,
+        course: {
+          title: 'Mini Curso: Planejando seu Jogo Educativo',
+          intro: '<h3>🎮 Bem-vindo ao Módulo 1!</h3><p>Neste módulo, você vai <strong>planejar do zero</strong> um jogo educativo para pessoas idosas. Vamos usar prompts de comando com IA para criar cada parte do seu projeto.</p><p><strong>Tempo estimado:</strong> 30-45 minutos</p>',
+          steps: [
+            {
+              stepNum: 1,
+              title: '🎯 Etapa 1: Definir Objetivo Educacional',
+              content: '<p>Todo jogo precisa de um <strong>objetivo claro</strong>. O que você quer que o jogador aprenda?</p><p><strong>Exemplos:</strong></p><ul><li>Aprender sobre neurônios e sinapses</li><li>Exercitar memória e atenção</li><li>Conhecer sintomas de Parkinson</li><li>Compreender funções cerebrais</li></ul>',
+              prompt: 'Crie um objetivo educacional ESPECÍFICO e MENSURÁVEL para um jogo sobre [ESCOLHA: memória / atenção / neurônios / sinapses / Parkinson / Alzheimer]. Inclua: O QUÊ, POR QUÊ e PARA QUEM.',
+              task: 'Defina o objetivo do SEU jogo',
+              examples: [
+                'Objetivo: "Memorizar 8 pares de imagens de neurônios para compreender sua estrutura"',
+                'Objetivo: "Identificar sinais de atenção visual em 30 segundos com acurácia de 80%"'
+              ]
+            },
+            {
+              stepNum: 2,
+              title: '🎨 Etapa 2: Escolher Tema e Mecânica',
+              content: '<p>Agora escolha o <strong>tema</strong> (conteúdo) e a <strong>mecânica</strong> (como joga).</p><p><strong>Temas:</strong> Neurônios • Memória • Atenção • Parkinson • Alzheimer • AVC • Sono</p><p><strong>Mecânicas:</strong> Quiz • Memória (pares) • Bolhas para clicar • Quebra-cabeça • Caça-palavras</p>',
+              prompt: 'Descreva um jogo de [MECÂNICA ESCOLHIDA] com tema em [TEMA ESCOLHIDO] para idosos. Inclua: regras simples, quantidade de rounds, duração total, feedback ao jogador.',
+              task: 'Escolha o tema e a mecânica do SEU jogo',
+              examples: [
+                'Tema: Memória | Mecânica: Pares de cartas com imagens de neurônios',
+                'Tema: Atenção | Mecânica: Bolhas aparecem e o jogador clica (pontuação por velocidade)'
+              ]
+            },
+            {
+              stepNum: 3,
+              title: '👴 Etapa 3: Definir Público e Acessibilidade',
+              content: '<p>Pessoas idosas têm <strong>necessidades especiais</strong>. Você deve planejar para isso!</p><p><strong>Checklist de Acessibilidade:</strong></p><ul><li>✓ Fonte mínima 18px</li><li>✓ Botões 52x52px ou maiores</li><li>✓ Alto contraste de cores</li><li>✓ Sem scrolling excessivo</li><li>✓ Linguagem clara e simples</li></ul>',
+              prompt: 'Liste 5 requisitos de acessibilidade ESPECÍFICOS para um jogo para idosos (60+). Para cada um, explique por que é importante e como implementar.',
+              task: 'Documente os requisitos de acessibilidade',
+              examples: [
+                'Fonte 22px em toda interface (não menor que 18px)',
+                'Botões com padding de 16px e corners suaves (border-radius 12px)'
+              ]
+            },
+            {
+              stepNum: 4,
+              title: '📋 Etapa 4: Criar Brief Completo',
+              content: '<p>Agora vamos <strong>documentar tudo</strong> em um Brief oficial. Este é seu "mapa de desenvolvimento"!</p><p>Um brief bom tem:</p><ul><li>1. Nome do jogo</li><li>2. Objetivo educacional</li><li>3. Público-alvo</li><li>4. Tema</li><li>5. Mecânica</li><li>6. Duração (por partida)</li><li>7. Paleta de cores (4-6 cores)</li><li>8. Tipografia (fonte + tamanhos)</li><li>9. Assets necessários</li><li>10. Fluxo de telas</li><li>11. Critérios de sucesso</li></ul>',
+              prompt: 'Gere um BRIEF COMPLETO de 11 itens para o jogo que você planejou. Formate como documento profissional. Inclua: nome, objetivo, público, tema, mecânica, duração, cores (em hex), tipografia, assets, fluxo, sucesso.',
+              task: 'Crie o Brief de 11 itens do SEU jogo',
+              examples: [
+                'BRIEF: Jogo da Memória Neuronal | Objetivo: Memorizar neurônios | Público: 65+ | Duração: 3 min | Cores: #0066CC, #FFFFFF, #333333'
+              ]
+            },
+            {
+              stepNum: 5,
+              title: '✅ Etapa 5: Lista de Assets',
+              content: '<p>Você precisa saber <strong>exatamente quais imagens, ícones e elementos</strong> vai precisar fazer no Canva.</p><p>Organize a lista por tipo:</p><ul><li><strong>Ícones:</strong> cérebro, neurônio, atenção, etc</li><li><strong>Botões:</strong> Jogar, Próxima, Voltar, Reiniciar</li><li><strong>Backgrounds:</strong> tela inicial, jogo, resultado</li><li><strong>Elementos:</strong> cartas, bolhas, placares</li></ul>',
+              prompt: 'Liste todos os 10-15 ASSETS VISUAIS necessários para seu jogo. Para cada um: nome, dimensão (ex: 1080x1080), formato (PNG), descrição visual, onde será usado.',
+              task: 'Documente todos os assets necessários',
+              examples: [
+                '1. Ícone Neurônio | 120x120 | PNG | Roxa e branca | Usada em: cards de jogo',
+                '2. Botão JOGAR | 200x80 | PNG | Azul com texto branco | Tela inicial'
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 2,
+        number: 'Módulo 2',
+        title: 'Interface (HTML/CSS)',
+        desc: 'Construa telas acessíveis, responsivas e integre os assets do Canva',
+        isCourse: true,
+        course: {
+          title: 'Mini Curso: Construindo a Interface',
+          intro: '<h3>🎨 Bem-vindo ao Módulo 2!</h3><p>Agora você vai <strong>transformar o planejamento em código HTML/CSS</strong>. Vamos criar telas bonitas e acessíveis usando apenas HTML e CSS puro.</p><p><strong>Tempo estimado:</strong> 40-50 minutos</p>',
+          steps: [
+            {
+              stepNum: 1,
+              title: '📐 Etapa 1: Estruturar o HTML',
+              content: '<p>HTML é o <strong>esqueleto</strong> do seu jogo. Organizar bem facilita depois!</p><p><strong>Estrutura básica:</strong></p><ul><li>&lt;header&gt; — Logo, título</li><li>&lt;main&gt; — Tela de início, jogo, resultado</li><li>&lt;footer&gt; — Créditos, botões finais</li></ul><p><strong>IDs importantes:</strong> game-screen, question, score, timer, buttons</p>',
+              prompt: 'Crie uma estrutura HTML semântica para um jogo educativo. Inclua: header com título, main com 3 seções (inicio, jogo, resultado), footer. Use IDs e classes descritivas em inglês.',
+              task: 'Estruture o HTML do SEU jogo',
+              examples: [
+                '<div id="game-screen"> <div id="inicio"> ... </div> <div id="gameplay"> ... </div> <div id="resultado"> ... </div> </div>',
+                'IDs: header, game-title, score, timer, button-next, button-play'
+              ]
+            },
+            {
+              stepNum: 2,
+              title: '🎨 Etapa 2: Criar Paleta de Cores Acessível',
+              content: '<p>Cores devem ter <strong>alto contraste</strong> para idosos lerem bem.</p><p><strong>Paleta recomendada:</strong></p><ul><li><strong>Fundo:</strong> Branco (#FFFFFF) ou cinza claro (#F5F5F5)</li><li><strong>Texto:</strong> Cinza escuro (#333333) ou preto (#000000)</li><li><strong>Destaque:</strong> Azul escuro (#0066CC) ou verde (#00AA00)</li><li><strong>Botões:</strong> Cores vibrantes com bordas</li></ul><p>⚠️ NUNCA use: cinza sobre cinza, paleta com baixo contraste!</p>',
+              prompt: 'Design uma paleta de 5 cores acessíveis (alto contraste) para um jogo para idosos. Forneça os códigos HEX, onde cada cor será usada, e a razão de cada escolha.',
+              task: 'Defina a paleta de cores do SEU jogo',
+              examples: [
+                'Fundo: #FFFFFF (branco), Texto: #1A1A1A (quase preto), Botões: #0066CC (azul vibrante), Sucesso: #009900 (verde), Erro: #CC0000 (vermelho)'
+              ]
+            },
+            {
+              stepNum: 3,
+              title: '🔤 Etapa 3: Tipografia Acessível',
+              content: '<p>Fonte grande é ESSENCIAL para idosos!</p><p><strong>Regras:</strong></p><ul><li>✓ Tamanho mínimo: 18px para corpo</li><li>✓ Tamanho títulos: 32px ou maior</li><li>✓ Font-weight: 600+ para legibilidade</li><li>✓ Line-height: 1.6 ou maior (espaço entre linhas)</li><li>✓ Sem fontes muito finas ou itálico</li></ul><p><strong>Fontes boas:</strong> Arial, Trebuchet MS, Georgia, Verdana</p>',
+              prompt: 'Descreva uma estratégia de tipografia COMPLETA para jogo para idosos. Inclua: fontes, tamanhos (body, h1, h2, button), weight, line-height. Justifique cada escolha com acessibilidade.',
+              task: 'Defina tipografia do SEU jogo',
+              examples: [
+                'Body: 24px, peso 400, line-height 1.6 | H1: 48px, peso 700 | Botões: 20px, peso 600',
+                'Fonte: Arial (fallback: sans-serif)'
+              ]
+            },
+            {
+              stepNum: 4,
+              title: '🖱️ Etapa 4: Design de Botões e Elementos Interativos',
+              content: '<p>Botões devem ser <strong>grandes, claros e óbvios</strong>.</p><p><strong>Especificações de botão:</strong></p><ul><li>Mínimo: 52x52px (pode ser maior!)</li><li>Padding: 16px ou mais</li><li>Font-size: 18px+</li><li>Border-radius: 8-12px (arredondado)</li><li>Feedback: mudar cor ao hover e click</li></ul><p><strong>Estados:</strong> Padrão → Hover (claro) → Ativo (escuro) → Desabilitado (muted)</p>',
+              prompt: 'Descreva o design COMPLETO de um botão acessível para idosos. Inclua: dimensões, padding, tipografia, cores (padrão, hover, ativo, desabilitado), transição. Forneça CSS.',
+              task: 'Especifique os botões do SEU jogo',
+              examples: [
+                'Botão: 200px wide, 60px tall, 18px font, azul (#0066CC) default, azul claro hover, azul escuro active',
+                'CSS: border-radius: 10px, transition: 0.2s, box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
+              ]
+            },
+            {
+              stepNum: 5,
+              title: '📱 Etapa 5: Layout Responsivo (Mobile-First)',
+              content: '<p>Seu jogo precisa rodar bem em <strong>smartphone, tablet E desktop</strong>.</p><p><strong>Estratégia Mobile-First:</strong></p><ul><li>1. Escreva CSS para mobile (tela pequena) PRIMEIRO</li><li>2. Depois use @media para tablet</li><li>3. Depois para desktop</li></ul><p><strong>Breakpoints recomendados:</strong></p><ul><li>Mobile: até 480px</li><li>Tablet: 481px a 768px</li><li>Desktop: acima de 769px</li></ul>',
+              prompt: 'Crie um plano de layout responsivo para um jogo educativo. Descreva como cada tela (mobile 480px, tablet 768px, desktop 1200px) será renderizada. Inclua: grid/flex, tamanhos, posicionamento.',
+              task: 'Documente o layout responsivo do SEU jogo',
+              examples: [
+                'Mobile: 1 coluna, 100% width | Tablet: 2 colunas | Desktop: 3 colunas ou grid centralizado',
+                '@media (max-width: 768px) { .game-board { grid-template-columns: 2fr; } }'
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 3,
+        number: 'Módulo 3',
+        title: 'Lógica (JavaScript)',
+        desc: 'Implemente regras, pontuação, feedback e fluxo de navegação',
+        isCourse: true,
+        course: {
+          title: 'Mini Curso: Programando a Lógica do Jogo',
+          intro: '<h3>⚙️ Bem-vindo ao Módulo 3!</h3><p>Agora vamos fazer o jogo <strong>realmente funcionar</strong> com JavaScript. Cada clique, cada pontuação, cada feedback será controlado por código.</p><p><strong>Tempo estimado:</strong> 45-60 minutos</p>',
+          steps: [
+            {
+              stepNum: 1,
+              title: '📊 Etapa 1: Estruturar Dados do Jogo',
+              content: '<p>Todo jogo precisa de <strong>dados organizados</strong>: perguntas, pontos, respostas.</p><p><strong>Tipos de dados:</strong></p><ul><li><strong>Array de Perguntas:</strong> [{question, options, correct}]</li><li><strong>Variáveis:</strong> score, round, life, timeLeft</li><li><strong>Estados:</strong> "menu", "playing", "gameover"</li></ul><p><strong>Exemplo (Quiz):</strong> 10 perguntas, múltipla escolha, +1 por acerto</p>',
+              prompt: 'Crie a estrutura COMPLETA de dados para seu jogo em JavaScript. Se for Quiz: array com 10 perguntas, opções, resposta correta. Se for Memória: pares de cartas. Se for Bolhas: propriedades de cada bolha.',
+              task: 'Defina os dados do SEU jogo',
+              examples: [
+                'const questions = [{question: "O que é neurônio?", options: ["A", "B", "C"], correct: 0}, ...]',
+                'const cards = [{id: 1, image: "neuron.png", pair: 1}, ...]'
+              ]
+            },
+            {
+              stepNum: 2,
+              title: '🎮 Etapa 2: Sistema de Pontuação e Vidas',
+              content: '<p>Como o jogador <strong>vence ou perde</strong>? Qual é a progressão?</p><p><strong>Modelos comuns:</strong></p><ul><li><strong>Quiz:</strong> +1 acerto, 0 erros. Vence: acertou 7 de 10</li><li><strong>Memória:</strong> Encontra 5 pares = vence</li><li><strong>Bolhas:</strong> 30 segundos para clicar em 20 bolhas</li></ul><p><strong>Feedback:</strong> "Acertou!" em verde, "Errou" em vermelho, placar em tempo real</p>',
+              prompt: 'Descreva o sistema de pontuação COMPLETO do seu jogo: como ganhar pontos, como perder vidas (se aplicável), condição de vitória, condição de derrota, feedback visual.',
+              task: 'Especifique pontuação do SEU jogo',
+              examples: [
+                'Score: +10 acerto, 0 penalidade | Vence: score >= 70 | Perde: round > 10 | Feedback: toast com mensagem',
+                'Vida: 3 vidas, -1 por erro, game over em 0 vidas'
+              ]
+            },
+            {
+              stepNum: 3,
+              title: '🔄 Etapa 3: Fluxo de Navegação entre Telas',
+              content: '<p>O jogo muda entre telas: <strong>Início → Jogo → Resultado</strong>.</p><p><strong>Cada tela tem:</strong></p><ul><li><strong>Tela Inicial:</strong> Logo, Jogar, Instruções</li><li><strong>Tela Jogo:</strong> Pergunta/Card, Botões, Score, Timer</li><li><strong>Tela Resultado:</strong> Score final, Jogar Novamente, Voltar</li></ul><p><strong>Transições:</strong> Smooth, sem travamentos</p>',
+              prompt: 'Crie um diagrama de fluxo (estado a estado) para seu jogo. Descreva: o que acontece em cada tela, quais botões levam aonde, como o jogo volta ao início. Se possível, forneça código de mudança de estado.',
+              task: 'Documente o fluxo do SEU jogo',
+              examples: [
+                'Estado: MENU → click "Jogar" → Estado: PLAYING → click resposta → Estado: PLAYING (próxima pergunta) → round > 10 → Estado: GAMEOVER',
+                'function changeScreen(screen) { document.querySelectorAll(".screen").forEach(s => s.style.display = "none"); document.getElementById(screen).style.display = "block"; }'
+              ]
+            },
+            {
+              stepNum: 4,
+              title: '⏱️ Etapa 4: Implementar Timer (Opcional)',
+              content: '<p>Se seu jogo tem tempo limite, você precisa de um <strong>timer/countdown</strong>.</p><p><strong>Opções:</strong></p><ul><li><strong>Modo 1:</strong> Cronômetro (quanto tempo levou?) — incrementa</li><li><strong>Modo 2:</strong> Countdown (30s para terminar?) — decrementa</li><li><strong>Modo 3:</strong> Por pergunta (10s por resposta) — desafio</li></ul><p><strong>Visual:</strong> Grande, legível, muda cor quando falta tempo</p>',
+              prompt: 'Descreva a lógica de timer para seu jogo: duração total, incremento ou decremento, visual (cores, tamanho), o que acontece quando termina (game over ou próxima tela). Forneça pseudocódigo ou JavaScript.',
+              task: 'Especifique o timer do SEU jogo',
+              examples: [
+                'let timerSeconds = 0; let timerInterval = setInterval(() => { timerSeconds++; updateDisplay(); }, 1000);',
+                'Countdown de 30s: timeLeft--; if (timeLeft === 0) gameOver():'
+              ]
+            },
+            {
+              stepNum: 5,
+              title: '✨ Etapa 5: Feedback Visual e Sons (UX)',
+              content: '<p>Bom feedback faz o jogo <strong>mais divertido e claro</strong>!</p><p><strong>Tipos de feedback:</strong></p><ul><li><strong>Visual:</strong> cor (verde = acerto, vermelho = erro)</li><li><strong>Mensagens:</strong> "Parabéns!", "Errou, tente novamente"</li><li><strong>Animações:</strong> card vira, botão pisca, score salta</li><li><strong>Som:</strong> beep sucesso, buzz erro (opcional)</li></ul><p><strong>Importante:</strong> Sem sons muito altos para idosos!</p>',
+              prompt: 'Descreva todo o feedback (visual, textual, sonoro) do seu jogo: acerto, erro, vitória, derrota, timer rodando, transições. Inclua cores, mensagens exatas, animações, sons (frequência/duração).',
+              task: 'Documente feedback do SEU jogo',
+              examples: [
+                'Acerto: verde (#00AA00), "Acertou!", +10 pts, beep 800Hz',
+                'Erro: vermelho (#CC0000), "Errou! A resposta era...", buzz 300Hz'
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 4,
+        number: 'Módulo 4',
+        title: 'GitHub & Organização',
+        desc: 'Versionamento, README e publicação no GitHub Pages',
+        isCourse: true,
+        course: {
+          title: 'Mini Curso: Git, GitHub e Compartilhamento',
+          intro: '<h3>🌐 Bem-vindo ao Módulo 4!</h3><p>Agora vamos colocar seu jogo <strong>online para o mundo inteiro ver</strong>! Vamos usar Git, GitHub e GitHub Pages.</p><p><strong>Tempo estimado:</strong> 30-40 minutos</p>',
+          steps: [
+            {
+              stepNum: 1,
+              title: '📁 Etapa 1: Organizar Arquivos do Projeto',
+              content: '<p>Um bom projeto precisa de <strong>estrutura clara</strong>!</p><p><strong>Estrutura recomendada:</strong></p><ul><li>/jogo-neuroeducacao/ (pasta raiz)</li><li>├── index.html</li><li>├── style.css (opcional)</li><li>├── script.js (opcional)</li><li>├── /assets/ (imagens, ícones)</li><li>├── manifest.json (PWA)</li><li>├── README.md (documentação)</li><li>└── .gitignore</li></ul>',
+              prompt: 'Crie a estrutura COMPLETA de diretórios e arquivos para seu jogo educativo. Descreva: pasta raiz, onde ficam HTML/CSS/JS, onde ficam imagens/assets, documentação.',
+              task: 'Planeje a estrutura do SEU repositório',
+              examples: [
+                'Raiz: jogo-neuroeducacao | Arquivos: index.html, style.css, script.js | Pasta: /assets/ (ícones, botões, backgrounds) | Docs: README.md, DEVELOPMENT.md'
+              ]
+            },
+            {
+              stepNum: 2,
+              title: '📝 Etapa 2: Criar README Profissional',
+              content: '<p>O README é a <strong>"porta de entrada"</strong> do seu projeto!</p><p><strong>O que incluir:</strong></p><ul><li>1. Título e descrição breve</li><li>2. Screenshot/GIF do jogo</li><li>3. Tecnologias usadas</li><li>4. Como rodar localmente</li><li>5. Como usar/jogar</li><li>6. Como publicar no GitHub Pages</li><li>7. Créditos e licença</li></ul>',
+              prompt: 'Escreva um README COMPLETO em português para seu jogo. Inclua: título, descrição, features, como instalar, como usar, screenshot placeholder, tecnologias, autores, licença MIT.',
+              task: 'Redija o README do SEU jogo',
+              examples: [
+                '# Jogo da Memória Neuronal\\n\\n## Descrição\\nUm jogo educativo para idosos sobre neurônios.\\n\\n## Como jogar\\n1. Clique em Iniciar\\n2. Encontre os pares\\n3. Vença!\\n\\n## Tecnologias\\n- HTML5\\n- CSS3\\n- JavaScript Vanilla'
+              ]
+            },
+            {
+              stepNum: 3,
+              title: '🔧 Etapa 3: Inicializar Git e Fazer Commits',
+              content: '<p>Git <strong>salva o histórico</strong> do seu projeto!</p><p><strong>Comandos básicos:</strong></p><ul><li>git init (começar repositório)</li><li>git add . (adicionar arquivos)</li><li>git commit -m "mensagem" (salvar versão)</li><li>git log (ver histórico)</li></ul><p><strong>Boas mensagens:</strong> "feat: adiciona timer", "fix: contraste botões", "docs: update README"</p>',
+              prompt: 'Crie um plano de commits para seu jogo (mínimo 5 commits). Para cada commit, descreva: mensagem, o que foi adicionado/alterado. Exemplo: "feat: estrutura HTML", "feat: CSS responsivo", etc.',
+              task: 'Planeje os commits do SEU projeto',
+              examples: [
+                'Commit 1: "feat: estrutura HTML e CSS base" | Commit 2: "feat: dados e lógica do jogo" | Commit 3: "feat: feedback visual e timer" | Commit 4: "docs: README.md e assets" | Commit 5: "fix: acessibilidade e responsividade"'
+              ]
+            },
+            {
+              stepNum: 4,
+              title: '🚀 Etapa 4: Publicar no GitHub Pages',
+              content: '<p>GitHub Pages deixa seu jogo <strong>online gratuitamente</strong>!</p><p><strong>Passo a passo:</strong></p><ul><li>1. Criar repositório no GitHub (nome: "jogo-neuroeducacao")</li><li>2. Fazer push do código</li><li>3. Settings → Pages → Branch: main</li><li>4. URL automática: seu-usuario.github.io/jogo-neuroeducacao</li><li>5. Pronto! Seu jogo está online!</li></ul>',
+              prompt: 'Descreva o passo a passo COMPLETO para publicar um jogo no GitHub Pages: criar repo, fazer push, ativar Pages, testar URL. Inclua screenshots ou links de exemplo.',
+              task: 'Documente publicação do SEU jogo',
+              examples: [
+                '1. GitHub.com → New Repository → "jogo-neuroeducacao" (public)\\n2. git push origin main\\n3. Settings → Pages → Branch: main\\n4. Aguarde 2 min → URL ativa: https://seu-usuario.github.io/jogo-neuroeducacao'
+              ]
+            },
+            {
+              stepNum: 5,
+              title: '✅ Etapa 5: Teste Final e Deploy',
+              content: '<p><strong>Antes de "soltar pro mundo"</strong>, teste tudo!</p><p><strong>Checklist:</strong></p><ul><li>✓ Todos os assets carregam?</li><li>✓ Funciona offline (PWA)?</li><li>✓ Funciona em mobile/tablet/desktop?</li><li>✓ Sem erros no console?</li><li>✓ Sem links quebrados?</li><li>✓ Fonte e cores acessíveis?</li></ul>',
+              prompt: 'Crie um roteiro de testes COMPLETO para seu jogo: testes funcionais (cada tela, cada botão), testes de acessibilidade (contraste, tamanho), testes de responsividade (mobile/tablet/desktop), testes offline.',
+              task: 'Elabore testes do SEU jogo',
+              examples: [
+                'Testes: 1. Iniciar jogo | 2. Responder questão | 3. Ver score | 4. Reiniciar | 5. Testar mobile (iPhone, Android) | 6. Testar offline | 7. Validar acessibilidade'
+              ]
+            }
+          ]
+        }
+      },
+      {
+        id: 5,
+        number: 'Módulo 5',
+        title: 'PWA & Aplicação UNATI',
+        desc: 'Torne instalável, funcione offline e teste com pessoas idosas',
+        isCourse: true,
+        course: {
+          title: 'Mini Curso: PWA e Teste com Usuários Reais',
+          intro: '<h3>📱 Bem-vindo ao Módulo 5!</h3><p>Agora vamos transformar seu jogo em um <strong>aplicativo instalável</strong> (PWA) e testá-lo com pessoas idosas de verdade!</p><p><strong>Tempo estimado:</strong> 50-60 minutos</p>',
+          steps: [
+            {
+              stepNum: 1,
+              title: '🔧 Etapa 1: Criar Arquivo manifest.json',
+              content: '<p>O manifest.json <strong>transforma seu site em app</strong>!</p><p><strong>O que incluir:</strong></p><ul><li>name: "Jogo da Memória Neuronal"</li><li>short_name: "Memória"</li><li>description: "Descrição do jogo"</li><li>start_url: "./"</li><li>display: "standalone" (parece um app real!)</li><li>icons: [{ src, sizes, type }]</li><li>theme_color: "#0066CC"</li><li>background_color: "#FFFFFF"</li></ul>',
+              prompt: 'Crie um manifest.json COMPLETO e válido para seu jogo. Inclua: name, short_name, description, start_url, display, icons (120x120, 192x192, 512x512), theme_color, background_color.',
+              task: 'Gere manifest.json do SEU jogo',
+              examples: [
+                '{ "name": "Jogo da Memória Neuronal", "short_name": "Memória", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}], "start_url": "./", "display": "standalone", "theme_color": "#0066CC", "background_color": "#FFFFFF" }'
+              ]
+            },
+            {
+              stepNum: 2,
+              title: '⚙️ Etapa 2: Registrar Service Worker para Funcionar Offline',
+              content: '<p>Service Worker deixa seu jogo rodar <strong>sem internet</strong>!</p><p><strong>Estratégia "cache-first":</strong></p><ul><li>1. Primeiro acesso: baixa tudo</li><li>2. Próximos acessos: usa cache local</li><li>3. Se internet volta: atualiza em background</li></ul><p><strong>O que cachear:</strong> HTML, CSS, JS, images, assets</p><p><strong>Não cachear:</strong> APIs externas, dados dinâmicos</p>',
+              prompt: 'Descreva a implementação COMPLETA de um Service Worker para seu jogo: registrar no HTML, arquivo sw.js, estratégia cache-first, arquivos a cachear, teste offline.',
+              task: 'Especifique Service Worker do SEU jogo',
+              examples: [
+                '// No index.html: if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }\\n// sw.js: self.addEventListener("install", e => { e.waitUntil(caches.open("v1").then(cache => cache.addAll(["./"", "style.css", "script.js", "/assets/"]))); });'
+              ]
+            },
+            {
+              stepNum: 3,
+              title: '📱 Etapa 3: Testar Instalação em Dispositivos',
+              content: '<p>Seu jogo agora é <strong>instalável como um app de verdade</strong>!</p><p><strong>Como testar:</strong></p><ul><li><strong>Android:</strong> Abrir em Chrome → Menu 3 pontos → "Instalar aplicativo"</li><li><strong>iPhone:</strong> Safari → Share → "Add to Home Screen"</li><li><strong>Desktop:</strong> Chrome Desktop → Ícone de install na URL</li></ul><p><strong>Resultado:</strong> App aparece na tela inicial como ícone!</p>',
+              prompt: 'Crie um guia COMPLETO de como instalar seu jogo PWA em diferentes dispositivos (Android Chrome, iPhone Safari, Windows/Mac Chrome). Inclua screenshots mentais e passos exatos.',
+              task: 'Documente instalação do SEU PWA',
+              examples: [
+                'Android: 1. Abrir em Chrome 2. Menu (3 pontos) 3. "Instalar aplicativo" ou "Add to Home screen" | iPhone: 1. Safari 2. Share 3. "Add to Home Screen"'
+              ]
+            },
+            {
+              stepNum: 4,
+              title: '👴 Etapa 4: Criar Roteiro de Teste com Usuários Finais',
+              content: '<p>Testar com <strong>pessoas idosas de verdade</strong> é crucial!</p><p><strong>Roteiro (5-7 minutos):</strong></p><ul><li>1. Explicar jogo brevemente (1 min)</li><li>2. Deixar testar (3 min)</li><li>3. Fazer perguntas simples (1 min)</li><li>4. Agradecer carinhosamente (1 min)</li></ul><p><strong>Perguntas:</strong> "Fácil de usar?" (1-5) • "Entendeu as regras?" • "Que mudaria?"</p><p><strong>Observar:</strong> Onde tem dúvida? Clica onde errado? Conseguiu terminar?</p>',
+              prompt: 'Crie um roteiro DETALHADO de teste de usabilidade com pelo menos 3 usuários idosos (60+). Inclua: apresentação, tarefas, observações, perguntas, escala (1-5), feedback aberto, agradecimento.',
+              task: 'Elabore roteiro de teste do SEU jogo',
+              examples: [
+                'Roteiro: 1. "Olá, você gostaria de testar um jogo?" 2. Mostrar início 3. "Clique em Jogar" 4. Deixar jogar 3 min 5. "Em escala 1-5, foi fácil?" 6. "O que mudaria?" 7. "Obrigado!"'
+              ]
+            },
+            {
+              stepNum: 5,
+              title: '📊 Etapa 5: Documentar Feedback e Melhorias',
+              content: '<p>Coleta feedback de usuários reais e <strong>melhora seu jogo</strong>!</p><p><strong>O que registrar:</strong></p><ul><li>Nome do testador (opcional, anônimo ok)</li><li>Idade aproximada</li><li>Facilidade (1-5)</li><li>O que acharam melhor</li><li>O que acharam confuso</li><li>Sugestões</li><li>Erros encontrados</li></ul><p><strong>Resultado:</strong> Relatório com insights para versão 2.0!</p>',
+              prompt: 'Crie um FORMULÁRIO/TEMPLATE de coleta de feedback para teste com usuários idosos. Inclua: dados demográficos, facilidade (escala), usabilidade, satisfação, sugestões. Forneça versão em Google Forms ou Markdown.',
+              task: 'Descreva relatório de feedback do SEU jogo',
+              examples: [
+                'Testador: João, 68 anos | Facilidade: 4/5 | Melhor: "Cores legais" | Confuso: "Não achei o botão Voltar" | Sugestão: "Fazer fonte maior"'
+              ]
+            }
+          ]
+        }
+      }
+    ];
+
+    // Timer variables
+    let timerInterval = null;
+    let timerSeconds = 0;
+
+    // Renderizar cards dos módulos
+    function renderModules() {
+      const grid = document.getElementById('modulesGrid');
+      grid.innerHTML = modules.map((mod, idx) => `
+        <div class="module-card" onclick="{ currentModuleIdx = ${idx}; openModal(${idx}); }">
+          <div class="module-header">
+            <div class="module-number">${mod.number}</div>
+            <h3 class="module-title">${mod.title}</h3>
+            <p class="module-desc">${mod.desc}</p>
+          </div>
+          <div class="module-footer">
+            <button class="module-cta">${mod.isCourse ? '🎓 Começar Mini Curso' : 'Ver estrutura'} →</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Abrir modal com curso
+    function openModal(idx) {
+      const mod = modules[idx];
+      document.getElementById('modalTitle').textContent = `${mod.number} — ${mod.title}`;
+      
+      if (mod.isCourse && mod.course) {
+        openCourseView(idx);
+      }
+    }
+
+    // Open course view
+    let currentStep = 0;
+    function openCourseView(idx) {
+      const mod = modules[idx];
+      if (!mod.course) return;
+
+      currentStep = 0;
+      displayCourseStep(mod, 0);
+      resetTimer();
+      document.getElementById('organogramView').style.display = 'none';
+      document.getElementById('lessonView').classList.add('active');
+      document.getElementById('moduleModal').classList.add('active');
+    }
+
+    function displayCourseStep(mod, stepIdx) {
+      const step = mod.course.steps[stepIdx];
+      if (!step) return;
+
+      currentStep = stepIdx;
+      const totalSteps = mod.course.steps.length;
+      
+      // Render intro if first step
+      let contentHtml = '';
+      if (stepIdx === 0) {
+        contentHtml = mod.course.intro;
+      }
+
+      // Render step content
+      contentHtml += `
+        <div style="margin-top: 32px; padding: 24px; background: rgba(255,255,255,.05); border-radius: 16px; border-left: 4px solid var(--accent-m1);">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="background: var(--accent-m1); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;">${step.stepNum}</div>
+            <h2 style="margin: 0; color: var(--text); font-size: 1.5rem;">${step.title}</h2>
+          </div>
+          <div style="color: var(--muted); line-height: 1.8; margin-bottom: 20px;">${step.content}</div>
+          
+          <div style="background: rgba(59,130,246,.15); border: 1px solid rgba(59,130,246,.3); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+            <div style="color: var(--accent-m1); font-weight: 700; margin-bottom: 12px;">💡 Prompt IA para esta etapa:</div>
+            <textarea readonly style="width: 100%; min-height: 100px; border-radius: 10px; border: 1px solid rgba(59,130,246,.2); padding: 12px; background: rgba(15,23,42,.6); color: var(--text); font-size: 0.9rem; font-family: 'Courier New', monospace; resize: vertical;">${step.prompt}</textarea>
+            <button class="prompt-copy" onclick="copyPrompt('${step.prompt.replace(/'/g, "\\'")}');" style="margin-top: 8px; width: 100%; padding: 10px;">📋 Copiar Prompt</button>
+          </div>
+
+          <div style="background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.3); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+            <div style="color: var(--accent-m3); font-weight: 700; margin-bottom: 12px;">📝 Seu Desafio:</div>
+            <p style="margin: 0 0 12px; color: var(--muted); font-weight: 600; font-size: 1.05rem;">${step.task}</p>
+            <div style="color: var(--muted); font-size: 0.9rem;">
+              <strong>Exemplos de resposta:</strong>
+              <ul style="margin: 8px 0; padding-left: 20px;">
+                ${step.examples.map(ex => `<li style="margin: 6px 0;">${ex}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px;">
+            ${stepIdx > 0 ? `<button class="timer-btn" onclick="displayCourseStep(modules[${currentModuleIdx}], ${stepIdx - 1})" style="flex: 1;">← Etapa Anterior</button>` : ''}
+            ${stepIdx < totalSteps - 1 ? `<button class="timer-btn" onclick="displayCourseStep(modules[${currentModuleIdx}], ${stepIdx + 1})" style="flex: 1;">Próxima Etapa →</button>` : `<button class="timer-btn" style="flex: 1; opacity: 0.5; cursor: not-allowed;">✅ Curso Concluído</button>`}
+          </div>
+          
+          <div style="margin-top: 16px; text-align: center; color: var(--muted); font-size: 0.9rem;">
+            Etapa ${stepIdx + 1} de ${totalSteps}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').innerHTML = contentHtml;
+      
+      // Render checklist with step-specific tasks
+      const checklistHtml = `
+        <div class="checklist-item" style="background: rgba(59,130,246,.2); border: 1px solid rgba(59,130,246,.3);">
+          <div class="checklist-checkbox"></div>
+          <span class="checklist-text" style="color: var(--text); font-weight: 600;">Etapa ${step.stepNum}: ${step.title}</span>
+        </div>
+      `;
+      document.getElementById('checklistItems').innerHTML = checklistHtml;
+      document.getElementById('progressText').textContent = `Etapa ${stepIdx + 1}/${totalSteps}`;
+    }
+
+    let currentModuleIdx = 0;
+
+    // Close lesson view and return to organogram
+    function closeLessonView() {
+      document.getElementById('lessonView').classList.remove('active');
+    }
+
+    // Toggle checklist item
+    function toggleChecklistItem(element, idx) {
+      element.classList.toggle('checked');
+      updateChecklistProgress();
+      
+      // Play sound effect (optional - Web Audio beep)
+      playCheckSound();
+    }
+
+    // Update checklist progress
+    function updateChecklistProgress() {
+      const items = document.querySelectorAll('.checklist-item');
+      const checked = document.querySelectorAll('.checklist-item.checked').length;
+      const total = items.length;
+      
+      const percentage = total > 0 ? (checked / total) * 100 : 0;
+      document.getElementById('progressFill').style.width = percentage + '%';
+      document.getElementById('progressText').textContent = `${checked}/${total} concluídas`;
+    }
+
+    // Timer functions
+    function startTimer() {
+      if (timerInterval) return;
+      
+      document.getElementById('timerStartBtn').style.display = 'none';
+      document.getElementById('timerStopBtn').style.display = 'block';
+      
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        
+        document.getElementById('timerStartBtn').style.display = 'block';
+        document.getElementById('timerStopBtn').style.display = 'none';
+        
+        // Play completion sound
+        playCompleteSound();
+      }
+    }
+
+    function resetTimer() {
+      stopTimer();
+      timerSeconds = 0;
+      updateTimerDisplay();
+      document.getElementById('timerStartBtn').style.display = 'block';
+      document.getElementById('timerStopBtn').style.display = 'none';
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timerSeconds / 60);
+      const seconds = timerSeconds % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    // Sound effects (Web Audio API)
+    function playCheckSound() {
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.value = 800;
+        oscillator.type = 'sine';
+        
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.1);
+      } catch (e) {
+        // Audio not supported
+      }
+    }
+
+    function playCompleteSound() {
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523, 659, 784]; // C, E, G
+        
+        notes.forEach((freq, i) => {
+          const oscillator = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+          
+          oscillator.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+          
+          oscillator.frequency.value = freq;
+          oscillator.type = 'sine';
+          
+          const startTime = audioContext.currentTime + (i * 0.1);
+          gainNode.gain.setValueAtTime(0.3, startTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.2);
+          
+          oscillator.start(startTime);
+          oscillator.stop(startTime + 0.2);
+        });
+      } catch (e) {
+        // Audio not supported
+      }
+    }
+
+    // Copy prompt to clipboard
+    function copyPrompt(text) {
+      // Remover escape characters
+      const cleanText = text.replace(/\\'/g, "'").replace(/\\n/g, "\n");
+      
+      navigator.clipboard.writeText(cleanText).then(() => {
+        showToast('✓ Prompt copiado!');
+        playCheckSound();
+      }).catch(() => {
+        // Fallback para navegadores antigos
+        const textarea = document.createElement('textarea');
+        textarea.value = cleanText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('✓ Prompt copiado!');
+          playCheckSound();
+        } catch (err) {
+          showToast('Erro ao copiar');
+        }
+        document.body.removeChild(textarea);
+      });
+    }
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Fechar modal
+    function closeModal() {
+      document.getElementById('moduleModal').classList.remove('active');
+      document.getElementById('lessonView').classList.remove('active');
+      stopTimer();
+    }
+
+    // Fechar ao clicar fora
+    document.getElementById('moduleModal').addEventListener('click', (e) => {
+      if (e.target.id === 'moduleModal') closeModal();
+    });
+
+    // Renderizar ao carregar
+    renderModules();
+
+    // ===== CHATBOT FUNCTIONS =====
+    const chatbotPrompts = {
+      1: [
+`PROMPT 1 (Brief do jogo):
+Crie um BRIEF completo para um jogo digital simples (celular) voltado à PESSOA IDOSA sobre [TEMA do Sistema Nervoso].
+Inclua: objetivo educacional, mecânica (quiz/memória/bolhas), regras, telas (máx. 4), acessibilidade, lista de assets.`,
+
+`PROMPT 2 (Perguntas do quiz):
+Crie 15 perguntas (4 alternativas + gabarito + explicação curta) sobre [TEMA], linguagem adulta e acessível, sem alarmismo.
+Use termos anatômicos corretos e perguntas curtas.`
+      ],
+      2: [
+`PROMPT 1 (HTML/CSS acessível):
+Crie um index.html (com CSS interno) mobile-first para pessoa idosa: fonte ≥18px, botões grandes, alto contraste.
+Telas: Início, Jogo, Resultado. IDs claros. Sem lógica.`,
+
+`PROMPT 2 (Assets no Canva):
+Liste 10 assets para o jogo (ícones, botões, fundo) em estilo flat, alto contraste, sem texto nas imagens.
+Inclua como exportar em PNG e organizar na pasta /assets.`
+      ],
+      3: [
+`PROMPT 1 (Lógica do quiz em JS):
+Implemente a lógica do quiz em JS puro: array de perguntas, 1 por vez, feedback, pontuação, reiniciar.
+Tudo offline.`,
+
+`PROMPT 2 (Jogo de bolhas educativo):
+Crie um jogo estilo "bolhas" em HTML/CSS/JS: tocar apenas nas bolhas corretas (categoria), placar grande,
+velocidade lenta e tolerante, 60s por rodada, acessível.`
+      ],
+      4: [
+`PROMPT 1 (GitHub + README):
+Crie estrutura de repositório para jogo web/PWA e um README em português com:
+objetivo, como abrir localmente, como publicar no GitHub Pages, como trocar assets, acessibilidade, licença MIT.`,
+
+`PROMPT 2 (GitHub Pages passo a passo):
+Explique passo a passo como publicar index.html no GitHub Pages, com erros comuns e correções.`
+      ],
+      5: [
+`PROMPT 1 (PWA offline):
+Crie manifest.json e service-worker.js para cache offline (index + assets).
+Explique como registrar, testar offline e instalar no Android.`,
+
+`PROMPT 2 (Teste na UNATI):
+Crie um roteiro de teste rápido (5–7 min) com pessoas idosas: tarefas, escala 1–5, pergunta aberta,
+observações e fechamento. Sem coletar dados sensíveis.`
+      ]
+    };
+
+    function toggleChatbot() {
+      document.getElementById('chatbotModal').classList.toggle('active');
+      if (document.getElementById('chatbotModal').classList.contains('active')) {
+        document.getElementById('chatInput').focus();
+      }
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput').value.trim();
+      if (!input) return;
+
+      // Add user message
+      addChatMessage(input, 'user');
+      document.getElementById('chatInput').value = '';
+
+      // Generate response
+      const response = getChatResponse(input);
+      setTimeout(() => {
+        addChatMessage(response, 'bot');
+      }, 300);
+    }
+
+    function addChatMessage(text, sender) {
+      const container = document.getElementById('chatMessages');
+      const msg = document.createElement('div');
+      msg.className = 'chatbot-msg ' + sender;
+      msg.innerHTML = text.includes('<') ? text : `<p>${text}</p>`;
+      container.appendChild(msg);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function getChatResponse(input) {
+      const q = input.toLowerCase();
+
+      // Importância
+      if (q.includes('import') || q.includes('relevância') || q.includes('relevancia')) {
+        return `A importância está em transformar teoria em ação extensionista. Em vez de só estudar, você CRIA um jogo real (Web/PWA) e leva para idosos testarem.
+
+Isso fortalece:
+• Comunicação em saúde
+• Competência digital (HTML/CSS/JS, GitHub, PWA)
+• Responsabilidade social
+• Aprendizagem ativa`;
+      }
+
+      // Curricularização
+      else if (q.includes('curricular') || q.includes('extensão') || q.includes('extensao') || q.includes('uce')) {
+        return `Curricularização da extensão é quando a extensão vira parte do currículo.
+Aqui, você planeja, cria, publica e aplica o jogo junto à comunidade (UNATI). É prático, real e impactante.`;
+      }
+
+      // Módulos
+      else if (q.includes('módulo') || q.includes('modulo') || q.includes('5 módulos')) {
+        return `<strong>5 Módulos (1h cada):</strong>
+<ul>
+<li>1️⃣ <strong>Planejamento:</strong> objetivo, tema, público, mecânica</li>
+<li>2️⃣ <strong>Interface:</strong> HTML/CSS, acessibilidade, botões grandes</li>
+<li>3️⃣ <strong>Lógica:</strong> JavaScript, regras, pontuação, feedback</li>
+<li>4️⃣ <strong>GitHub:</strong> versionamento, README, publicação</li>
+<li>5️⃣ <strong>PWA + Teste:</strong> offline, instalação, teste com idosos</li>
+</ul>`;
+      }
+
+      // Prompts
+      else if (q.includes('prompt')) {
+        const modMatch = q.match(/m[oó]dulo\s*(\d)/);
+        if (modMatch) {
+          const n = Number(modMatch[1]);
+          if (chatbotPrompts[n]) {
+            return `<strong>Prompts do Módulo ${n}:</strong>\n\n${chatbotPrompts[n].map((p, i) => `<strong>${i+1}.</strong> ${p}`).join('\n\n')}`;
+          }
+        }
+        return `<strong>Peça específico:</strong> "prompts módulo 1", "prompts módulo 3", etc.
+Tenho prompts para módulos 1–5.`;
+      }
+
+      // História
+      else if (q.includes('história') || q.includes('historia') || q.includes('origem') || q.includes('evolução') || q.includes('evolucao')) {
+        return `<strong>Jogos digitais — evolução breve:</strong>
+<ul>
+<li>1950–60: Primeiros experimentos em computadores</li>
+<li>1970: Arcades e consoles (cultura gamer)</li>
+<li>1980: Educação e "serious games"</li>
+<li>1990: Narrativa e simulações</li>
+<li>2000: Internet e acesso massivo</li>
+<li>2010+: Mobile, casual, saúde, reabilitação, cognição</li>
+</ul>
+
+No curso, criamos "jogos de bolso" (celular) com propósito educativo.`;
+      }
+
+      // Cérebro
+      else if (q.includes('cérebro') || q.includes('cerebro') || q.includes('área') || q.includes('area') || q.includes('ativa') || q.includes('cogn')) {
+        return `Jogos combinam estímulos que exigem atenção, decisão, memória e coordenação. Recrutam áreas como:
+
+<strong>Atenção:</strong> regiões frontais/parietais
+<strong>Memória:</strong> redes temporais/hipocampais
+<strong>Visão:</strong> regiões occipitais
+<strong>Motora:</strong> áreas motoras/cerebelo
+
+<strong>Regra no curso:</strong> acessibilidade + objetivos claros + tempo curto + feedback positivo.`;
+      }
+
+      // IA
+      else if (q.includes('ia') || q.includes('inteligência') || q.includes('inteligencia') || q.includes('artificial') || q.includes('ferramenta')) {
+        return `IA é uma <strong>ferramenta, não substituta</strong>.
+
+<strong>IA ajuda em:</strong>
+• Gerar rascunhos de perguntas/código
+• Sugerir estruturas de HTML/CSS/JS
+• Organizar README e checklist
+
+<strong>Você é responsável por:</strong>
+• Validar conteúdo científico
+• Adaptar linguagem para idosos
+• Testar com a comunidade
+• Revisar segurança e acessibilidade`;
+      }
+
+      // Acessibilidade
+      else if (q.includes('acess') || q.includes('pessoa idosa') || q.includes('idosa') || q.includes('dica')) {
+        return `<strong>Acessibilidade para pessoa idosa:</strong>
+<ul>
+<li>✓ Fonte ≥ 18px (ideal 20–22px)</li>
+<li>✓ Alto contraste (texto bem destacado)</li>
+<li>✓ Botões grandes (52px+) com espaço</li>
+<li>✓ Poucas telas (máx. 3–4)</li>
+<li>✓ Feedback gentil (sem agressividade)</li>
+<li>✓ Tempo relaxado (sem pressa)</li>
+<li>✓ Ícones claros e consistentes</li>
+<li>✓ Sempre "Reiniciar" e "Voltar"</li>
+<li>✓ Sem cadastro/login/e-mail</li>
+<li>✓ Testar em celular real com pouco brilho</li>
+</ul>`;
+      }
+
+      // PWA/GitHub
+      else if (q.includes('pwa') || q.includes('offline') || q.includes('instalar') || q.includes('github pages')) {
+        return `<strong>PWA = Progressive Web App</strong>
+
+Um site que vira "app instalável".
+
+<strong>Vantagens:</strong>
+• Abre pelo link + pode instalar sem loja
+• Funciona offline com cache
+• Atualização fácil via GitHub Pages
+
+<strong>Fluxo:</strong>
+1. Publicar no GitHub Pages
+2. Abrir no celular
+3. "Adicionar à tela inicial"
+4. Testar offline (após carregar 1x)`;
+      }
+
+      // Fallback
+      else {
+        return `Entendi! Posso falar sobre:
+• <strong>Importância</strong> do curso
+• <strong>5 módulos</strong>
+• <strong>Prompts</strong> (por módulo)
+• <strong>História</strong> dos jogos
+• <strong>Cérebro</strong> e cognição
+• <strong>IA</strong> como ferramenta
+• <strong>Acessibilidade</strong> para idosos
+• <strong>PWA</strong> e GitHub
+
+Escreva sua pergunta! 😊`;
+      }
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d5d4a553499c6c1',t:'MTc3MjQyMTg4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  </html>
